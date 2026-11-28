@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e16">
+  <meta name="description" content="Deine Vorlesung. Deine Karte. Vier in einer Linie und es heißt: Conti!">
+  <title>Kowalski Bingo</title>
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem("kowalski-bingo:theme"); } catch {}
+      document.documentElement.dataset.theme = theme === "light" || theme === "dark"
+        ? theme : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    })();
+  </script>
+  <script defer src="config.js"></script>
+  <script defer src="game.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Kowalski Bingo</div>
+      <div class="topbar-actions">
+        <span class="connection" id="connection" role="status">Verbinde …</span>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Helles Design aktivieren" title="Design wechseln">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="page">
+    <section class="intro" aria-labelledby="title">
+      <div class="eyebrow"><span></span> DAS INOFFIZIELLE VORLESUNGSBINGO</div>
+      <h1 id="title">Gute Vorlesung.<br>Noch besseres <span>Bingo.</span></h1>
+      <p>Augen auf. Felder abhaken. <strong>Conti holen.</strong></p>
+      <div class="intro-note"><span>4 × 4 Felder</span><i></i><span>Eine gemeinsame Runde</span><i></i><span>Alle spielen weiter</span></div>
+    </section>
+
+    <form id="join" class="panel join" hidden>
+      <div class="join-heading"><span class="step-icon" aria-hidden="true">↗</span><div><label for="name">Dein Platz ist noch frei.</label><p>Name eingeben und direkt mitspielen.</p></div></div>
+      <div class="join-controls">
+        <input id="name" name="name" placeholder="Spitzname" autocomplete="nickname" minlength="2" maxlength="24" required>
+        <button class="primary" type="submit">Mitspielen <span aria-hidden="true">↗</span></button>
+      </div>
+    </form>
+    <p id="error" class="error" role="alert" hidden></p>
+    <div id="announcements" class="announcements" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <div class="layout">
+      <section class="panel card-panel" aria-labelledby="card-title">
+        <header class="section-header">
+          <div>
+            <div class="section-kicker">DEIN SPIELFELD</div>
+            <h2 id="card-title">Deine Karte<span class="accent-dot">.</span></h2>
+            <p id="progress">Spielernamen eingeben, um deine Karte zu erhalten.</p>
+          </div>
+          <button id="reroll" class="secondary" type="button" hidden><span aria-hidden="true">⤨</span> Neu würfeln</button>
+        </header>
+        <div id="card-meter" class="card-meter" role="progressbar" aria-label="Markierte Felder" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0"><span></span></div>
+        <div id="board" class="board" aria-label="Bingokarte" hidden></div>
+        <div id="board-placeholder" class="placeholder" aria-hidden="true"></div>
+        <div class="board-footer"><span><i class="legend-dot"></i> <span id="board-hint">Deine Karte wartet auf dich</span></span><span>4 IN EINER LINIE = <b>CONTI!</b></span></div>
+      </section>
+
+      <aside class="panel players" aria-labelledby="players-title">
+        <header class="section-header">
+          <div><div class="section-kicker">ZUSAMMEN DABEI</div><h2 id="players-title">Die Runde</h2></div><span id="player-count" class="count">0</span>
+        </header>
+        <ul id="player-list" class="player-list"></ul>
+        <div id="empty-list" class="empty-state"><span aria-hidden="true">◎</span><p>Noch ganz entspannt hier.</p><small>Mach den Anfang und hol dir die erste Karte.</small></div>
+        <section id="activity" class="activity" aria-labelledby="activity-title" hidden>
+          <h3 id="activity-title">Letzte Contis</h3>
+          <ol id="activity-list" class="activity-list"></ol>
+        </section>
+      </aside>
+
+      <section class="panel rules" aria-labelledby="rules-title">
+        <div class="rules-heading"><div><div class="section-kicker">KURZ ERKLÄRT</div><h2 id="rules-title">So läuft’s.</h2></div><span class="rules-label">Fair spielen. Mehr Spaß.</span></div>
+        <ol>
+          <li><strong>Karte spielen.</strong> Alle bekommen dieselben 16 Felder in eigener Reihenfolge. Du kannst einmal neu würfeln, bevor du dein erstes Feld markierst.</li>
+          <li><strong>Ein Ereignis, ein Häkchen.</strong> Markiere ein Feld erst, wenn es wirklich passiert. Wenn der Dozent von früher bei Conti erzählt, entscheidest du dich zwischen „Conti“ und „Geschichte aus der Vergangenheit“.</li>
+          <li><strong>Vier in einer Linie.</strong> Eine volle Reihe, Spalte oder Diagonale ergibt automatisch ein <strong>Conti!</strong> Alle sehen, wer es geschafft hat. Die Runde läuft weiter, damit auch die anderen ihr Conti holen können.</li>
+        </ol>
+      </section>
+    </div>
+    <footer class="page-footer"><span>Kowalski Bingo<span class="accent-dot">.</span></span><span>Gute Beobachtung gewinnt.</span></footer>
+  </main>
+</body>
+</html>
