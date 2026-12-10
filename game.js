@@ -8,16 +8,16 @@
     "„Was macht ihr da hinten?“",
     "Lautes Lachen",
     "Leerer Slide",
-    "„Anwesenheitspflicht“",
+    "An Tafel anlehnen",
     "„Das brauchen wir nicht“",
     "Nick macht sein Lachen nach",
     "„Schlechte Luft“",
     "„Conti“",
-    "Wird aus dem Unterricht geholt",
+    "Rumfuchteln mit Händen",
     "Nächster Slide mit Lösungen",
     "„Passt ihr auf?“",
     "Villager-Geräusche aus der 4. Reihe",
-    "Wird von einem Flieger unterbrochen",
+    "„Kropp“",
   ]);
 
   const lines = [
